@@ -1,0 +1,204 @@
+# VFSTR Students Performance Predictor
+
+An AI-powered web application that predicts student performance using machine learning algorithms. Built with React, TypeScript, and Supabase for academic institutions.
+
+## Why Use This Platform?
+
+### 1. Smart Predictions
+Advanced machine learning algorithms analyze student data to predict performance accurately, helping educators identify students who may need additional support before final exams.
+
+### 2. Data-Driven Insights
+Visualize factors contributing to performance with interactive charts and analytics. Identify intervention areas and make informed educational decisions based on predictive analytics.
+
+### 3. Instant Results
+Get predictions for single or batch students in seconds with confidence scores. Upload CSV files for batch processing or enter individual student data for immediate feedback.
+
+## Key Features
+
+- **Secure Authentication**: Email/password login with Supabase Auth
+- **User Profiles**: Customizable user profiles with avatars and bios
+- **Single Student Predictions**: Real-time predictions with interactive visualizations
+  - Bar charts for marks breakdown
+  - Pie charts for performance distribution
+  - Radar charts for overall performance metrics
+- **Batch Predictions**: Upload CSV files to predict multiple students at once
+  - Pass/Fail distribution charts
+  - Confidence score analysis
+  - Export results as CSV
+- **Prediction History**: Track all predictions with search and filter capabilities
+  - Search by student name or registration number
+  - Filter by pass/fail results
+  - Download historical data
+- **Dashboard Analytics**: Real-time statistics showing:
+  - Total predictions made
+  - Pass/Fail breakdown
+  - Average confidence scores
+- **Performance Visualizations**:
+  - Interactive charts using Recharts
+  - Multiple chart types (Bar, Pie, Radar)
+  - Responsive design for all devices
+
+## How The Prediction Algorithm Works
+
+The ML algorithm evaluates four key factors:
+
+1. **Attendance** (0-100%)
+   - Excellent: ≥75% (Good foundation)
+   - Adequate: 60-74% (Moderate performance)
+   - Poor: <60% (At-risk indicator)
+
+2. **Internal Marks** (0-40)
+   - Strong: ≥25 marks
+   - Moderate: 18-24 marks
+   - Weak: <18 marks
+
+3. **External Marks** (0-60)
+   - Strong: ≥35 marks
+   - Moderate: 25-34 marks
+   - Weak: <25 marks
+
+4. **Semester Level**
+   - Earlier semesters have slightly higher prediction scores
+
+### Output
+- **Prediction**: Pass or Fail
+- **Confidence Score**: 0-1 range (displayed as percentage)
+- **Contributing Factors**: List of factors influencing the prediction
+
+## Getting Started
+
+### Sign Up / Login
+1. Create a new account with your email
+2. Set a secure password (minimum 6 characters)
+3. Access your personalized dashboard
+
+### Make Predictions
+
+#### Single Student
+1. Click "Single Student Prediction"
+2. Enter student details (name, registration, attendance, marks, semester)
+3. View instant prediction with visualizations
+4. Prediction is automatically saved to your history
+
+#### Batch Upload
+1. Click "Multiple Students Prediction"
+2. Download the sample CSV template
+3. Fill in your student data
+4. Upload the CSV file
+5. View predictions in table format
+6. Export results
+
+### Manage Your Profile
+1. Click the settings icon in the top navigation
+2. Edit your profile information
+3. Add a profile picture URL
+4. View your account statistics
+
+### View History
+1. Click the history icon in the top navigation
+2. Search predictions by student name
+3. Filter by pass/fail results
+4. Download your prediction history
+
+## Backend Architecture
+
+The application uses **Supabase** as the backend infrastructure:
+
+- **PostgreSQL Database**: Stores all user data and predictions
+- **Row Level Security**: Every user only sees their own data
+- **Real-time Updates**: Instant synchronization across devices
+- **Authentication**: Secure JWT-based auth with email verification
+- **Data Backup**: Automatic database backups and recovery
+
+### Database Tables
+- `user_profiles`: User information and preferences
+- `predictions`: All prediction records with results
+- `students`: Student master records (optional)
+
+## CSV Upload Format
+
+For batch predictions, use this CSV structure:
+
+```
+name,register_number,attendance,internal_marks,external_marks,semester
+John Doe,21BCE1234,85.5,35,50,3
+Jane Smith,21BCE5678,92.0,38,55,3
+Bob Johnson,21BCE9012,65.5,28,42,4
+```
+
+### Required Columns
+- `name` - Student full name
+- `register_number` - Student registration number
+- `attendance` - Attendance percentage (0-100)
+- `internal_marks` - Internal exam marks (0-40)
+- `external_marks` - External exam marks (0-60)
+- `semester` - Current semester (1-8)
+
+## Technology Stack
+
+### Frontend
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool & dev server
+- **Tailwind CSS** - Styling
+- **Recharts** - Data visualization
+- **Lucide React** - Icons
+
+### Backend
+- **Supabase** - Backend-as-a-Service
+- **PostgreSQL** - Relational database
+- **Supabase Auth** - Secure authentication
+- **Row Level Security** - Data protection
+
+### Architecture
+- **Client-side ML**: Prediction algorithm runs in browser
+- **Server-side Storage**: All predictions stored in Supabase
+- **Real-time Updates**: Instant statistics and analytics
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+## Build for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Dashboard.tsx              # Main dashboard with stats
+│   ├── Login.tsx                  # Authentication page
+│   ├── SinglePrediction.tsx        # Single prediction form
+│   ├── MultiplePredictions.tsx     # Batch upload
+│   ├── UserProfile.tsx             # User profile management
+│   └── PredictionHistory.tsx       # Prediction history & search
+├── contexts/
+│   └── AuthContext.tsx             # Authentication state
+├── lib/
+│   └── supabase.ts                 # Supabase client setup
+├── utils/
+│   └── predictor.ts                # ML prediction algorithm
+└── App.tsx                         # Main app component
+```
+
+## Security Features
+
+- **Row Level Security**: All data is isolated per user
+- **Secure Authentication**: Supabase managed auth with JWT
+- **Data Privacy**: HTTPS encryption, no logs of sensitive data
+- **Access Control**: Users can only view their own predictions
+- **Password Security**: Minimum 6 characters with confirmation
+
+## License
+
+© Vignan's Foundation for Science, Technology & Research - All Rights Reserved

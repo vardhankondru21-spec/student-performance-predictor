@@ -1,0 +1,90 @@
+export interface PredictionInput {
+  attendance: number;
+  internal_marks: number;
+  external_marks: number;
+  semester: number;
+}
+
+export interface PredictionResult {
+  result: 'Pass' | 'Fail';
+  confidence: number;
+  factors: string[];
+}
+
+export function predictPerformance(input: PredictionInput): PredictionResult {
+  const { attendance, internal_marks, external_marks, semester } = input;
+  const total_marks = internal_marks + external_marks;
+
+  let passScore = 0;
+  let confidence = 0;
+  const factors: string[] = [];
+
+  if (attendance >= 75) {
+    passScore += 30;
+    factors.push('Good attendance (≥75%)');
+  } else if (attendance >= 60) {
+    passScore += 20;
+    factors.push('Moderate attendance (60-74%)');
+  } else {
+    passScore += 5;
+    factors.push('Low attendance (<60%)');
+  }
+
+  const marksPercentage = (total_marks / 100) * 100;
+
+  if (marksPercentage >= 60) {
+    passScore += 40;
+    factors.push('Strong marks (≥60%)');
+  } else if (marksPercentage >= 45) {
+    passScore += 25;
+    factors.push('Average marks (45-59%)');
+  } else if (marksPercentage >= 35) {
+    passScore += 10;
+    factors.push('Below average marks (35-44%)');
+  } else {
+    passScore += 0;
+    factors.push('Poor marks (<35%)');
+  }
+
+  if (internal_marks >= 25) {
+    passScore += 15;
+    factors.push('Good internal performance');
+  } else if (internal_marks >= 18) {
+    passScore += 10;
+    factors.push('Moderate internal performance');
+  } else {
+    passScore += 0;
+    factors.push('Weak internal performance');
+  }
+
+  if (external_marks >= 35) {
+    passScore += 15;
+    factors.push('Good external performance');
+  } else if (external_marks >= 25) {
+    passScore += 10;
+    factors.push('Moderate external performance');
+  } else {
+    passScore += 0;
+    factors.push('Weak external performance');
+  }
+
+  const semesterFactor = Math.max(0, 5 - semester);
+  passScore += semesterFactor;
+
+  const result: 'Pass' | 'Fail' = passScore >= 55 ? 'Pass' : 'Fail';
+  confidence = Math.min(0.95, Math.max(0.65, passScore / 100));
+
+  if (attendance < 75 && result === 'Fail') {
+    factors.push('⚠️ Attendance below minimum requirement');
+  }
+
+  if (total_marks < 40 && result === 'Fail') {
+    factors.push('⚠️ Total marks below passing threshold');
+  }
+
+  return {
+    result,
+    confidence: Number(confidence.toFixed(2)),
+    factors,
+  };
+}
